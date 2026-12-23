@@ -28,7 +28,7 @@ function submit() {
   S.pick = ''; S.clues.push(text); $('clue').value = ''; if (matchMedia('(pointer: coarse)').matches) $('clue').blur(); guess();
 }
 function reject() { S.rejected.push(R.list[0].d.t); S.pick = ''; S.sure = false; guess(); }
-function reply(yes) { S.answers.push({ tag: R.question.tag, yes }); guess(); }
+function reply(yes) { S.answers.push({ tag: R.question.tag, yes, ...(R.question.yil && { yil: R.question.yil }) }); guess(); }
 function fresh() { hush(); S = blank(); R = null; note(''); $('clue').value = ''; render(); $('clue').focus(); }
 function remember() {
   const row = { t: R.list[0].d.t, c: S.clues[0].slice(0, 160), s: JSON.parse(JSON.stringify(S)) };
@@ -115,7 +115,7 @@ function render(moved) {
   const body = $('body'); body.replaceChildren();
   if (d) {
     body.append(el('p', { className: 'sum', textContent: d.o }));
-    if (R.question) body.append(el('section', { className: 'q' }, el('p', { textContent: R.question.text }), el('div', { className: 'seg' }, btn('Evet', () => reply(true)), btn('Hayır', () => reply(false)), btn('Hatırlamıyorum', () => reply(null)))));
+    if (R.question) body.append(el('section', { className: 'q' }, el('p', { textContent: R.question.text }), el('div', { className: 'seg' }, btn(R.question.evet || 'Evet', () => reply(true)), btn(R.question.hayir || 'Hayır', () => reply(false)), btn('Hatırlamıyorum', () => reply(null)))));
     const q = encodeURIComponent(d.t), acts = el('div', { className: 'acts' }), links = el('div', { className: 'more' });
     if (S.sure) acts.append(btn('Yeni anime sor', fresh, 'btn yes')); else acts.append(btn('Evet, bu', () => { S.pick = d.t; S.sure = true; find(); remember(); render(true); }, 'btn yes'), btn('Bu değil', reject));
     if (synth) { const b = mini(I.ses, speaking ? 'Sustur' : 'Sesli söyle', () => (speaking ? hush() : say())); b.id = 'speak'; links.append(b); }

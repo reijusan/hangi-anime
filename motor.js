@@ -19,10 +19,10 @@ function stem(w) {
   if (s.length > 3) s = s.slice(0, -1) + (SON[s.at(-1)] || s.at(-1));
   s = s.slice(0, 7); cache.set(w, s); return s;
 }
-const DUR = new Set(words('bir bi ve veya ile de da ki bu su o var vardi yok cok daha en gibi falan filan iste hani yani sey seyi seyler sanirim galiba bence anime animesi animeydi animede dizi film diye icin ama fakat sonra once hep her ne nasil neydi hangi olan oluyor oluyo oldu olur olmak ediyor ediyo etti yapiyor yapiyo yapti mi mu miydi hatirliyorum hatirlamiyorum onun onu ona ben bana sen kendi kendini kendisi bunlar onlar ya iki tane biri birinin birisi tam sadece bile hem baya bayagi asiri boyle oyle seri icinde icine icindeki yasiyor yasayan yasiyolar izledim izlemistim izliyordum adi adini ismi vs ise zaten artik hic bazi').map(stem));
+const DUR = new Set(words('bir bi ve veya ile de da ki bu su o var vardi yok cok daha en gibi falan filan iste hani yani sey seyi seyler sanirim galiba bence anime animesi animeydi animede dizi film diye icin ama fakat sonra once hep her ne nasil neydi hangi olan oluyor oluyo oldu olur olmak ediyor ediyo etti yapiyor yapiyo yapti mi mu miydi hatirliyorum hatirlamiyorum onun onu ona ben bana sen kendi kendini kendisi bunlar onlar ya iki tane biri birinin birisi tam sadece bile hem baya bayagi asiri boyle oyle seri icinde icine icindeki yasiyor yasayan yasiyolar izledim izlemistim izliyordum adi adini ismi vs ise zaten artik hic bazi bisey bisi bise birsey birsi bileyim bilmiyorum unuttum valla vallahi lan ulan kanka knk aga hmm naber nasilsin misin musun aliyor aliyo aldi almak').map(stem));
 
 // ── aynı anlama gelen günlük sözler ──
-const ES = ['cocuk oglan genc delikanli', 'kiz kadin', 'erkek adam', 'ogrenci lise liseli okul sinif', 'dovus kavga savas', 'olmek olu olen olum olur vefat', 'oldurmek katil cinayet', 'zombi yuruyenolu titan', 'dev kocaman buyuk devasa iri', 'kucuk minik ufak kisa boylu', 'canavar yaratik', 'iblis seytan seytani demon', 'hayalet ruh', 'tanri ilah tanrica', 'robot mecha makine android', 'uzay gezegen yildiz uzayli', 'araba otomobil yaris', 'motor motosiklet', 'top futbol', 'basketbol basket pota', 'voleybol file', 'defter gunluk', 'yemek asci restoran lokanta mutfak', 'sarki muzik sarkici', 'gitar grup bando', 'kardes abi abla agabey', 'anne annesi', 'baba babasi', 'sevgili ask asik romantik sevmek', 'kilic samuray katana', 'buyu sihir buyucu sihirli', 'duvar sur', 'kiyamet yikilmis harabe', 'dedektif polis sorusturma', 'maske masket', 'sari sarisin', 'gozluk gozluklu', 'kedi kedicik', 'kopek kurt', 'ejderha ejder', 'gemi korsan', 'oyun oyuncu', 'hapis kapali mahsur', 'gecmis zaman gelecek', 'lanet lanetli', 'vampir kan', 'kan kanli', 'hasta hastalik hastane', 'intikam oc', 'krallik kral prens prenses', 'koy kasaba', 'orman agac', 'deniz okyanus sahil', 'doktor cerrah', 'asker ordu', 'yetim kimsesiz oksuz', 'ajan casus', 'suikastci kiralik katil', 'yumruk vurus boks', 'kel sacsiz', 'kuyruk kuyruklu', 'tilki kurama', 'ikiz ikizler', 'uyku ruya', 'beden vucut', 'aptal salak saf', 'zeki dahi', 'ogretmen hoca', 'tren istasyon', 'yagmur hava', 'kor sagir', 'yaris kosu', 'ev apartman yurt', 'hizmetci usak', 'melek kanat kanatli', 'top kart kartlar'];
+const ES = ['cocuk oglan genc delikanli', 'kiz kadin', 'erkek adam', 'ogrenci lise liseli okul sinif', 'dovus kavga savas', 'olmek olu olen olum olur vefat', 'oldurmek katil cinayet', 'zombi yuruyenolu titan', 'dev kocaman buyuk devasa iri', 'kucuk minik ufak kisa boylu', 'canavar yaratik', 'iblis seytan seytani demon', 'hayalet ruh', 'tanri ilah tanrica', 'robot mecha makine android', 'uzay gezegen yildiz uzayli', 'araba otomobil yaris', 'motor motosiklet', 'top futbol', 'basketbol basket pota', 'voleybol file', 'defter gunluk', 'yemek asci restoran lokanta mutfak', 'sarki muzik sarkici', 'gitar grup bando', 'kardes abi abla agabey', 'anne annesi', 'baba babasi', 'sevgili ask asik romantik sevmek', 'kilic samuray katana', 'buyu sihir buyucu sihirli', 'duvar sur', 'kiyamet yikilmis harabe', 'dedektif polis sorusturma', 'maske masket', 'sari sarisin', 'gozluk gozluklu', 'kedi kedicik', 'kopek kurt', 'ejderha ejder', 'gemi korsan', 'oyun oyuncu', 'hapis kapali mahsur', 'gecmis zaman gelecek', 'lanet lanetli', 'vampir kan', 'kan kanli', 'hasta hastalik hastane', 'intikam oc', 'krallik kraliyet kral prens prenses hukumdar hanedan taht saray', 'kraliyet krallik imparatorluk imparator', 'ingiliz ingiltere britanya londra', 'isgal istila fetih somurge', 'isyan isyanci direnis direnisci devrim baskaldiri ayaklanma ihtilal', 'japonya japon', 'iceriden icerden gizlice sizmak casus kostebek', 'amerika amerikali abd', 'almanya alman nazi', 'cin cinli', 'kuzeyli viking iskandinav', 'zengin milyoner para', 'mafya cete yakuza', 'bilim deney laboratuvar profesor', 'evlenmek evlilik dugun gelin nisanli', 'hirsiz soygun calmak', 'kole esir tutsak', 'hapishane mahkum', 'ucak pilot', 'siyah kara', 'lord soylu asil', 'yasli ihtiyar dede', 'bomba patlama', 'hafiza unutmak', 'lider baskan reis patron', 'ordu subay komutan', 'koy kasaba', 'orman agac', 'deniz okyanus sahil', 'doktor cerrah', 'asker ordu', 'yetim kimsesiz oksuz', 'ajan casus', 'suikastci kiralik katil', 'yumruk vurus boks', 'kel sacsiz', 'kuyruk kuyruklu', 'tilki kurama', 'ikiz ikizler', 'uyku ruya', 'beden vucut', 'aptal salak saf', 'zeki dahi', 'ogretmen hoca', 'tren istasyon', 'yagmur hava', 'kor sagir', 'yaris kosu', 'ev apartman yurt', 'hizmetci usak', 'melek kanat kanatli', 'top kart kartlar'];
 const EV = { robot: 'robot dev robot pilot mecha', uzay: 'uzay gemi gezegen', gelecek: 'gelecek teknoloji', tarihi: 'eski tarih tarihi', fantastik: 'fantastik krallik', baskadunya: 'baska dunya isekai yeniden dogmak', okul: 'okul lise ogrenci', spor: 'spor takim mac turnuva', muzik: 'muzik sarki', yemek: 'yemek asci', romantik: 'ask romantik sevgili asik', komedi: 'komik komedi', korku: 'korku korkunc', gizem: 'gizem sir', polisiye: 'dedektif polis katil', dogaustu: 'dogaustu', buyu: 'buyu sihir', vampir: 'vampir kan', seytan: 'seytan iblis', hayalet: 'hayalet ruh', canavar: 'canavar yaratik', savas: 'savas asker', olumoyunu: 'olum oyunu', oyun: 'oyun', zaman: 'zaman gecmis', kilic: 'kilic', silah: 'silah', supergucler: 'guc super', kiz: 'kiz', erkek: 'erkek cocuk', hayvan: 'hayvan', huzunlu: 'huzunlu aglamak', sakin: 'sakin huzurlu', kanli: 'kanli vahset', korsan: 'korsan', ninja: 'ninja', samuray: 'samuray', intikam: 'intikam', aile: 'aile', buyulukiz: 'sihirli kiz', kiyamet: 'kiyamet yikilmis', harem: 'kizlar harem', cocukdizisi: 'cocuklugum televizyon' };
 const SORU = { robot: 'İçinde robot var mıydı?', uzay: 'Uzayda mı geçiyordu?', tarihi: 'Eski çağlarda mı geçiyordu?', fantastik: 'Fantastik bir dünyada mı geçiyordu?', baskadunya: 'Karakter başka bir dünyaya mı gidiyordu?', okul: 'Okulda mı geçiyordu?', spor: 'Spor üzerine miydi?', muzik: 'Müzik önemli miydi?', romantik: 'Aşk hikâyesi ağır basıyor muydu?', komedi: 'Komik miydi?', korku: 'Korkutucu muydu?', polisiye: 'Dedektif ya da polis işi var mıydı?', buyu: 'Büyü var mıydı?', vampir: 'Vampir var mıydı?', seytan: 'Şeytan ya da iblis var mıydı?', hayalet: 'Hayalet ya da ruh var mıydı?', canavar: 'Canavarlarla mı dövüşüyorlardı?', savas: 'Savaş var mıydı?', olumoyunu: 'Ölümüne oynanan bir oyun var mıydı?', oyun: 'Bir oyunun içinde ya da oyun üzerine miydi?', zaman: 'Zamanda yolculuk var mıydı?', kilic: 'Kılıç kullanıyorlar mıydı?', silah: 'Silahlı çatışma var mıydı?', supergucler: 'Karakterlerin özel güçleri var mıydı?', kiz: 'Başrolde bir kız mı vardı?', erkek: 'Başrolde bir erkek mi vardı?', hayvan: 'Önemli bir hayvan karakter var mıydı?', huzunlu: 'Ağlatan bir hikâye miydi?', kanli: 'Kanlı sahneler var mıydı?', intikam: 'İntikam hikâyesi miydi?', kiyamet: 'Dünya yıkılmış mıydı?', film: 'Tek parça bir film miydi?', eski: '2000’den önce mi çıkmıştı?' };
 
@@ -79,22 +79,34 @@ function build(raw, adListe) {
   const dizin = (alan) => { const m = new Map(); docs.forEach((x, i) => { for (const a of x[alan]) { let o = m.get(a.length); if (!o) m.set(a.length, o = new Map()); (o.get(a) || o.set(a, []).get(a)).push(i); } }); return m; };
   const adDiz = dizin('adlar'), kisiDiz = dizin('kisiler');
   const benzer = (diz, g, max, ver) => { for (let n = g.length - max; n <= g.length + max; n++) { const o = diz.get(n); if (!o) continue; if (n === g.length && o.has(g)) ver(g, o.get(g)); if (max) for (const [a, ids] of o) if (a !== g && (a[0] === g[0] || a.slice(-2) === g.slice(-2)) && uzak(g, a, max) <= max) ver(a, ids); } };
-  const near = new Map();
-  const yakin = (k) => { if (!near.has(k)) near.set(k, k.length < 4 ? [] : vocab.filter((v) => v !== k && v.length > 3 && ((v.startsWith(k) || k.startsWith(v)) && Math.abs(v.length - k.length) < 4 || (k.length > 5 && uzak(k, v, 1) === 1))).slice(0, 6)); return near.get(k); };
+  const near = new Map(), iskelet = (k) => k.replace(/w/g, 'v').replace(/q/g, 'k').replace(/[aeiouy]/g, '').replace(/(.)\1+/g, '$1');
+  const isk = new Map(); for (const v of gunluk.keys()) if (df.has(v) && v.length > 3) { const z = iskelet(v); if (z.length > 2) (isk.get(z) || isk.set(z, []).get(z)).push(v); }
+  const yakin = (k) => {
+    if (near.has(k)) return near.get(k);
+    let l = [];
+    if (k.length > 3) {
+      l = vocab.filter((v) => v !== k && v.length > 3 && gunluk.has(v) && ((v.startsWith(k) || k.startsWith(v)) && Math.abs(v.length - k.length) < 4 || (k.length > 5 && uzak(k, v, 1) === 1))).slice(0, 6);
+      if (!df.has(k)) { const w = k.replace(/w/g, 'v').replace(/q/g, 'k'); if (gunluk.has(w)) l.unshift(w); else l.push(...vocab.filter((v) => v.length > 3 && gunluk.get(v) > 1 && !l.includes(v) && v[0] === w[0] && uzak(w, v, 1) <= 1).sort((a, b) => gunluk.get(b) - gunluk.get(a)).slice(0, 3)); }
+    }
+    if (!df.has(k)) l.push(...(/[aeiou]/.test(k) && isk.get(iskelet(k)) || []).filter((v) => !l.includes(v) && v[0] === k[0]).sort((a, b) => gunluk.get(b) - gunluk.get(a)).slice(0, 2));
+    near.set(k, l); return l;
+  };
 
   function search(text, { rejected = [], answers = [] } = {}) {
-    const orig = String(text).toLocaleLowerCase('tr').match(/[\p{L}\p{N}\p{M}]+/gu) || [], raw = [], q = new Map();
-    for (const o of orig) for (const w of words(o)) { raw.push(w); const s = stem(w); if (!DUR.has(s) && s.length > 1 && !q.has(s)) q.set(s, o); }
+    const orig = String(text).toLocaleLowerCase('tr').replace(/\bele ge[cç]ir/g, 'işgal geçir').match(/[\p{L}\p{N}\p{M}]+/gu) || [], raw = [], q = new Map();
+    for (const o of orig) for (const w0 of words(/^[ivx]+$/i.test(o) ? o : o.replace(/(.)\1{2,}/gu, '$1'))) {
+      const duz = w0.replace(/w/g, 'v').replace(/q/g, 'k').replace(/([a-z])\1+$/, '$1'), w = duz !== w0 && !df.has(stem(w0)) && (gunluk.has(stem(duz)) || DUR.has(stem(duz))) ? duz : w0;   // "duwar", "warr"
+      raw.push(w); const s = stem(w); if (!DUR.has(s) && s.length > 1 && !q.has(s)) q.set(s, o); }
     const terms = [...q].map(([k, w]) => { const alt = new Map(); if (df.has(k)) alt.set(k, 1); for (const y of yakin(k)) alt.set(y, Math.max(alt.get(y) || 0, A.yakin)); for (const y of es.get(k) || []) if (df.has(y)) alt.set(y, Math.max(alt.get(y) || 0, A.es)); return { w, alt: [...alt].map(([k, m]) => [k, m, idf(k)]), v: df.has(k) ? idf(k) : A.yok }; });
     const total = terms.reduce((n, t) => n + t.v, 0) || 1;
-    const grams = []; for (let i = 0; i < raw.length; i++) for (let n = 1; n < 5 && i + n <= raw.length; n++) { if (n === 1 && DUR.has(stem(raw[i]))) continue; const g = ses(raw.slice(i, i + n).join(' ')); if (g.length > 3) grams.push([g, n, n === 1 && raw.length > 3 && (df.get(stem(raw[i])) || 0) > 2, n / raw.length < .5 && raw.slice(i, i + n).every((x) => DUR.has(stem(x)) || (gunluk.get(stem(x)) || 0) > 4)]); }
+    const grams = []; for (let i = 0; i < raw.length; i++) for (let n = 1; n < 5 && i + n <= raw.length; n++) { if (n === 1 && DUR.has(stem(raw[i]))) continue; const g = ses(raw.slice(i, i + n).join(' ')); if (g.length > 3) grams.push([g, n, n === 1 && raw.length > 3 && (df.get(stem(raw[i])) || 0) > 2, n / raw.length < .5 && raw.slice(i, i + n).every((x) => DUR.has(stem(x)) || (gunluk.get(stem(x)) || 0) > 1)]); }
     const adlar = new Map(), kisiler = new Map();
     for (const [g, n, sade, soz] of grams) {   // soz: uzun tarifin içindeki günlük söz öbeği, ad sayılmaz
       if (sade) continue;
       benzer(adDiz, g, g.length > 9 ? 2 : g.length > 6 ? 1 : 0, (a, ids) => { if (Math.min(g.length, a.length) <= 9 && a !== g && uzak(g, a, 1) > 1) return; const v = soz ? .15 : a.length > 5 || raw.length < 4 ? 1 : .5; for (const k of ids) adlar.set(k, Math.max(adlar.get(k) || 0, v)); });
       if (n < 3) benzer(kisiDiz, g, g.length > 6 ? 1 : 0, (a, ids) => { for (const k of ids) kisiler.set(k, 1); });
     }
-    const yalin = raw.join(''), kisa = raw.filter((x) => !AD_DISI.has(x)).join(''), tamlar = new Set(tamBas.get(yalin) || tamBas.get(kisa) || tamYan.get(yalin) || tamYan.get(kisa) || []);
+    const ham = words(orig.join(' ')), yalin = ham.join(''), kisa = ham.filter((x) => !AD_DISI.has(x)).join(''), tamlar = new Set(tamBas.get(yalin) || tamBas.get(kisa) || tamYan.get(yalin) || tamYan.get(kisa) || []);
     const list = [];
     for (let di = 0; di < docs.length; di++) {
       const x = docs[di]; if (rejected.includes(x.d.t)) continue;
@@ -105,7 +117,7 @@ function build(raw, adListe) {
       s = s * (A.taban + (1 - A.taban) * cov / total) + ad * A.adPuan + kisi * A.kisiPuan;
       for (const { tag, yes } of answers) if (yes !== null) s *= x.tags.has(tag) === yes ? A.dogru : A.yanlis;
       s *= 1 + A.unlu * ((x.d.p || 2) - 3); if (esit) s += A.tamPuan;
-      list.push({ d: x.d, tags: x.tags, score: s, cov: cov / total, name: ad > .5 || esit, hit: hit.sort((a, b) => b[0] - a[0]).slice(0, 8).map((h) => h[1]) });
+      list.push({ d: x.d, tags: x.tags, score: s, cov: cov / total, name: ad > .5 || esit, n: hit.length, hit: hit.sort((a, b) => b[0] - a[0]).slice(0, 8).map((h) => h[1]) });
     }
     list.sort((a, b) => b.score - a.score);
     const ti = katman && !tamlar.size && !answers.length ? katman.tam(yalin) ?? katman.tam(kisa) : undefined, td = ti === undefined ? null : katman.kayit(ti);
@@ -115,8 +127,10 @@ function build(raw, adListe) {
       for (const [i, p] of katman.ara(raw)) { const d = katman.kayit(i); if (!rejected.includes(d.t)) list.push({ d, tags: new Set([d.k]), score: sade && (p < .94 || terms.length < 2) ? p : p * (p > .8 ? A.adPuan : p > .65 ? A.adPuan * .92 : A.adPuan * .6), cov: 1, name: p > .8 && !(sade && (p < .94 || terms.length < 2)), hit: orig }); }
       list.sort((a, b) => b.score - a.score);
     }
-    const [one, two] = list, ratio = one ? one.score / (two?.score || .01) : 0;
-    const confidence = !one ? 'none' : one.name && ratio > 1.15 || ratio > A.emin && terms.length > 2 && one.cov > .45 ? 'high' : ratio > A.belki && terms.length > 2 || one.d.v === 2 && one.name ? 'medium' : 'low';
+    // tek zayıf söz tutmuşsa tahmin yok: "biraz daha anlat"
+    if (list[0] && !list[0].name && terms.length > 2 && list[0].n < 2 && list[0].cov < A.bos) list.length = 0;
+    const [one, two] = list, ratio = one ? one.score / (two?.score || .01) : 0, kanit = one ? one.n ?? 9 : 0;
+    const confidence = !one ? 'none' : one.name && ratio > 1.15 || ratio > A.emin && kanit > 2 && one.cov > .45 ? 'high' : ratio > A.belki && kanit > 1 && terms.length > 2 && one.cov > .35 || one.d.v === 2 && one.name ? 'medium' : 'low';
     return { list: list.slice(0, 12), confidence, ratio, question: confidence === 'high' || !one ? null : ask(list.slice(0, 10), answers) };
   }
   // adayları en iyi ikiye bölen soru
@@ -128,7 +142,7 @@ function build(raw, adListe) {
   }
   return { search, al: (t) => katman?.al(t) || null, size: docs.length + (adListe ? adListe.length : 0) };
 }
-const ayar = { ad: 1.3, kisi: 1.3, ipucu: 1, ozet: 1, ek: .35, konu: 1.5, etiket: .55, yakin: .6, es: .6, yok: 3, taban: .45, adPuan: 26, tamPuan: 60, kisiPuan: 9, unlu: .12, dogru: 1.35, yanlis: .6, emin: 1.3, belki: 1.1 };
+const ayar = { ad: 1.3, kisi: 1.3, ipucu: 1, ozet: 1, ek: .35, konu: 1.5, etiket: .55, yakin: .6, es: .6, yok: 3, taban: .45, adPuan: 26, tamPuan: 60, kisiPuan: 9, unlu: .15, dogru: 1.35, yanlis: .6, emin: 1.3, belki: 1.1, bos: .6 };
 const api = { build, ayar, stem, words, ses };
 if (typeof module !== 'undefined') module.exports = api; else root.Motor = api;
 })(typeof self !== 'undefined' ? self : this);

@@ -8,7 +8,9 @@ const btn = (textContent, onclick, className = 'btn') => el('button', { type: 'b
 const note = (t = '') => { $('note').textContent = t; };
 
 // ── durum ──
-const blank = () => ({ clues: [], rejected: [], answers: [], pick: '', sure: false });
+// son: bu cihazda en son sorulan sorular; yeni aramada aynıları geri plana düşer
+let sorulan = store.get('hangi-anime-sorulan') || [];
+const blank = () => ({ clues: [], rejected: [], answers: [], pick: '', sure: false, son: [...sorulan] });
 let S = blank(), R = null, byVoice = false, past = store.get('hangi-anime-gecmis') || [];
 
 // ── tahmin ──
@@ -28,7 +30,9 @@ function submit() {
   S.pick = ''; S.clues.push(text); $('clue').value = ''; if (matchMedia('(pointer: coarse)').matches) $('clue').blur(); guess();
 }
 function reject() { S.rejected.push(R.list[0].d.t); S.pick = ''; S.sure = false; guess(); }
-function reply(yes) { S.answers.push({ tag: R.question.tag, yes, ...(R.question.yil && { yil: R.question.yil }) }); guess(); }
+function reply(yes) {
+  if (!R.question.yil) { sorulan = [R.question.tag, ...sorulan.filter((t) => t !== R.question.tag)].slice(0, 15); store.set('hangi-anime-sorulan', sorulan); }
+  S.answers.push({ tag: R.question.tag, yes, ...(R.question.yil && { yil: R.question.yil }) }); guess(); }
 function fresh() { hush(); S = blank(); R = null; note(''); $('clue').value = ''; render(); $('clue').focus(); }
 function remember() {
   const row = { t: R.list[0].d.t, c: S.clues[0].slice(0, 160), s: JSON.parse(JSON.stringify(S)) };

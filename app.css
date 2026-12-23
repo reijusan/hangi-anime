@@ -46,6 +46,8 @@ body[data-mode=idle] #stage{padding-bottom:0}
 .clue{font-size:17px;line-height:1.45;overflow-wrap:anywhere;opacity:.94;text-shadow:0 0 14px var(--glow)}
 .clue mark{background:none;color:inherit;font-weight:700}
 #logo{position:relative;margin-block:auto}
+/* kapak adın yanında */
+#logo:has(.kapak){display:grid;grid-template-columns:auto 1fr;column-gap:clamp(16px,3vw,28px);align-items:center}#logo .yazi{min-width:0}
 .sub #logo{margin-top:0}
 #title{font:var(--tf);font-size:48px;letter-spacing:var(--sp);text-wrap:balance;text-shadow:0 0 28px var(--glow),0 1px 10px var(--glow)}
 #meta{margin-top:12px;font-size:18px;line-height:1.4;text-shadow:0 0 14px var(--glow)}
@@ -53,11 +55,10 @@ body[data-mode=idle] #stage{padding-bottom:0}
 #body{display:grid;gap:20px;margin-top:8px;padding-inline:var(--in)}
 #body:empty{display:none}
 .sum{font-size:18px;max-width:60ch}
-.ozet{display:contents}#body>*{min-width:0}
-#body:has(.kapak.ana){grid-template-columns:auto 1fr;column-gap:16px;align-items:start}#body:has(.kapak.ana)>:not(.ozet){grid-column:1/-1}
-.kapak{display:block;flex:none;overflow:hidden;background:var(--wash)}.kapak.ana{width:100px;height:143px;border-radius:14px}.kapak.kucuk{width:54px;height:77px;border-radius:9px}
+#body>*{min-width:0}.sum p+p{margin-top:10px}.sum .kim{color:var(--soft);font-size:16px}
+.kapak{display:block;flex:none;overflow:hidden;background:var(--wash)}.kapak.ana{width:104px;height:149px;border-radius:14px;box-shadow:0 10px 30px #0a0f2959}.kapak.kucuk{width:54px;height:77px;border-radius:9px}
 .kapak img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}.kapak.geldi img{opacity:1}
-@media(min-width:700px){.kapak.ana{width:170px;height:243px;grid-row:1/span 5}#body:has(.kapak.ana){column-gap:24px;grid-template-rows:auto auto auto auto 1fr}#body:has(.kapak.ana)>:not(.ozet){grid-column:2}#body:has(.kapak.ana)>section:not(.q){grid-column:1/-1}}
+@media(min-width:700px){.kapak.ana{width:164px;height:234px}}
 .q{padding:16px;border-radius:20px;background:var(--wash);display:grid;gap:12px}
 .q p{font-weight:700;font-size:18px;line-height:1.35}
 .seg{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
@@ -98,7 +99,7 @@ body[data-mode=idle] #ask{position:relative;margin-top:-74px;padding-block:0;bac
 #past b{font-weight:700;line-height:1.35}#past span{color:var(--soft);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #past h2{padding:8px 12px}#past p{padding:0 12px;color:var(--soft)}
 
-@media(hover:hover){.btn:hover,.icon:hover,.round:not(.go):hover,.alt:hover,#eg button:hover,#past li button:hover{background:color-mix(in oklab,var(--raise),var(--ink) 7%)}.btn.yes:hover,.go:hover{filter:brightness(1.06)}.mini:hover,#eg button:hover{color:var(--ink)}}
+@media(hover:hover){.btn:not(.yes):hover,.icon:hover,.round:not(.go):hover,.alt:hover,#eg button:hover,#past li button:hover{background:color-mix(in oklab,var(--raise),var(--ink) 7%)}.btn.yes:hover,.go:hover{filter:brightness(1.06)}.mini:hover,#eg button:hover{color:var(--ink)}}
 .btn:active,.round:active,.alt:active{transform:scale(.98)}
 @media(min-width:700px){#meta{font-size:20px}.clue{font-size:19px}}
 #eg .kaynak{padding-top:2px}.kaynak a{color:inherit;display:inline-block;padding:11px 0;text-underline-offset:3px}

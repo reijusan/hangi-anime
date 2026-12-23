@@ -121,3 +121,4 @@ body[data-mode=idle] #ask{position:relative;margin-top:-74px;padding-block:0;bac
 @keyframes kes{0%{left:-2%;opacity:1}80%{opacity:1}100%{left:102%;opacity:0;height:0}}
 @keyframes gel{from{opacity:0;transform:translateX(-14px)}}
 @keyframes atki{50%{transform:skewY(5deg) scaleX(.95)}}
+.nerede{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:0;color:var(--soft);font-size:16px}.nerede span:empty{display:none}

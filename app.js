@@ -112,8 +112,13 @@ const kaynak = () => el('p', { className: 'kaynak' }, 'Konular ', bag('Vikipedi'
 // ── kapak: yalnız ekrandaki animelerin numarası AniList'e sorulur; yazılan tarif gitmez, resim saklanmaz ──
 const kapaklar = new Map(); let kapakSira = 0, kapakBekle = 0;
 const kapak = (d, className) => { const a = el('span', { className: 'kapak ' + className }); a.dataset.n = d.n; a.dataset.t = d.t; return a; };
+// nerede izlenir: AniList'in listesi ülke ayırmaz (Türkiye'de çoğu tutmuyor), o yüzden "dünyada" diye yazılır; Türkiye'nin günceli JustWatch bağlantısında
+const YER = { Crunchyroll: 'Crunchyroll', Netflix: 'Netflix', 'Amazon Prime Video': 'Prime Video', 'Disney Plus': 'Disney+', Max: 'HBO Max', 'HBO Max': 'HBO Max' }, yerler = new Map();
+const nerede = (d) => el('p', { className: 'nerede' }, el('span', { id: 'dunyada' }), out(I.dis, "Türkiye'de nerede izlenir?", `https://www.justwatch.com/tr/arama?q=${encodeURIComponent(d.t)}`));
+function yerKoy() { const y = yerler.get(R?.list[0]?.d.n), k = $('dunyada'); if (k) k.textContent = y?.length ? `Dünyada: ${y.join(', ')}` : ''; }
 const sil = (k) => { k.remove(); if (k.classList.contains('ana')) fit(); };
 function kapakKoy() {
+  yerKoy();
   document.querySelectorAll('.kapak:not(.dolu)').forEach((k) => {
     const u = kapaklar.get(+k.dataset.n); if (u === undefined) return; if (!u) { sil(k); return; }
     const i = el('img', { alt: k.classList.contains('ana') ? `${k.dataset.t} kapağı` : '', referrerPolicy: 'no-referrer', decoding: 'async', onload: () => k.classList.add('geldi'), onerror: () => sil(k) }); i.src = u; k.classList.add('dolu'); k.replaceChildren(i);
@@ -124,8 +129,9 @@ function kapakIste() {
   const eksik = [...new Set([...document.querySelectorAll('.kapak:not(.dolu)')].map((k) => +k.dataset.n))]; if (!eksik.length) return;
   kapakBekle = setTimeout(async () => {
     try {
-      const r = await fetch('https://graphql.anilist.co', { method: 'POST', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout?.(8000), body: JSON.stringify({ query: 'query($i:[Int]){Page(perPage:8){media(id_in:$i,type:ANIME){id isAdult coverImage{large}}}}', variables: { i: eksik } }) });
-      if (!r.ok) throw 0; const m = (await r.json()).data.Page.media; for (const n of eksik) { const x = m.find((z) => z.id === n); kapaklar.set(n, x && !x.isAdult && x.coverImage.large?.startsWith('https://s4.anilist.co/') ? x.coverImage.large : null); }
+      const iste = () => fetch('https://graphql.anilist.co', { method: 'POST', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout?.(4000), body: JSON.stringify({ query: 'query($i:[Int]){Page(perPage:8){media(id_in:$i,type:ANIME){id isAdult coverImage{large} externalLinks{site type isDisabled}}}}', variables: { i: eksik } }) });
+      const r = await iste().catch(() => { if (sira !== kapakSira) throw 0; return iste(); });   // takılırsa bir kez daha dener
+      if (!r.ok) throw 0; const m = (await r.json()).data.Page.media; for (const n of eksik) { const x = m.find((z) => z.id === n); yerler.set(n, [...new Set((x?.externalLinks || []).filter((l) => l.type === 'STREAMING' && !l.isDisabled).map((l) => YER[l.site]).filter(Boolean))]); kapaklar.set(n, x && !x.isAdult && x.coverImage.large?.startsWith('https://s4.anilist.co/') ? x.coverImage.large : null); }
       kapakKoy();
     } catch { if (sira === kapakSira) document.querySelectorAll('.kapak:not(.dolu)').forEach(sil); }   // internet yok ya da sınır doldu: kapaksız sürer
   }, 250);
@@ -154,7 +160,7 @@ function render(moved) {
     if (S.sure) acts.append(btn('Yeni anime sor', fresh, 'btn yes')); else acts.append(btn('Evet, bu', () => { S.pick = d.t; S.sure = true; find(); remember(); render(true); }, 'btn yes'), btn('Bu değil', reject));
     if (synth) { const b = mini(I.ses, speaking ? 'Sustur' : 'Sesli söyle', () => (speaking ? hush() : say())); b.id = 'speak'; links.append(b); }
     links.append(out(I.film, 'Fragman', `https://www.youtube.com/results?search_query=${q}+anime+trailer`), out(I.dis, 'AniList', d.n ? `https://anilist.co/anime/${d.n}` : `https://anilist.co/search/anime?search=${q}`)); if (more) links.append(mini(I.yeni, 'Baştan başla', fresh));
-    body.append(acts, links);
+    body.append(acts, nerede(d), links);
     const alts = S.sure ? [] : R.list.slice(1, 4);
     if (alts.length) body.append(el('section', {}, el('h2', { textContent: 'Şunlar da olabilir' }), el('div', { className: 'alts' }, ...alts.map((x) => { const b = btn('', () => { S.pick = x.d.t; find(); remember(); render(true); }, 'alt'); if (x.d.n) b.append(kapak(x.d, 'kucuk')); b.append(el('span', { className: 'yazi' }, el('b', {}, x.d.t, el('i', { textContent: x.d.y ? `  ${x.d.y}` : '' })), el('span', { textContent: x.d.o }))); return b; }))));
   } else if (R) body.append(el('p', { className: 'sum', textContent: S.rejected.length ? 'Bu ipuçlarıyla başka adayım kalmadı. Aşağıya farklı bir ayrıntı yaz.' : 'Bu kelimeler arşivdeki hiçbir animeye uymadı. Karakterin görünüşünü, bir eşyayı ya da bir sahneyi yaz.' }), el('div', { className: 'acts' }, btn('Baştan başla', fresh)));

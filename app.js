@@ -92,7 +92,7 @@ ${direk(206, 104, .86)}${direk(716, 92, .54)}${direk(1060, 84, .34)}${direk(1330
 }
 yer();
 function fit() {
-  const t = $('title'), w = t.clientWidth, lim = w < 560 ? 150 : 180; let s = Math.min(80, w / 5.5);
+  const t = $('title'), w = t.clientWidth, lim = w < 560 ? 150 : 180; let s = Math.min(80, w / (w < 560 ? 5.5 : 9));
   do { t.style.fontSize = s + 'px'; t.style.fontWeight = s < 38 ? 400 : ''; s -= 1; } while (s > 18 && (t.scrollWidth > t.clientWidth + 1 || t.offsetHeight > lim));
 }
 
@@ -130,7 +130,8 @@ function kapakIste() {
     } catch { if (sira === kapakSira) document.querySelectorAll('.kapak:not(.dolu)').forEach(sil); }   // internet yok ya da sınır doldu: kapaksız sürer
   }, 250);
 }
-// bulununca özetin tamamı; soru sürerken kısa hâli, isteyene tamamı
+// bulununca özetin tamamı; soru sürerken (telefonda onaydan önce de, düğmeler ekranda kalsın) kısa hâli, isteyene tamamı
+const genis = matchMedia('(min-width:700px)');
 function ozet(d, tam) {
   const uzun = window.OZETLER?.[d.t], kutu = el('div', { className: 'sum' }), kim = d.c?.length ? [el('p', { className: 'kim', textContent: `Karakterler: ${d.c.join(', ')}` })] : [];
   const ac = () => kutu.replaceChildren(el('p', { textContent: uzun || d.o }), ...kim);
@@ -139,15 +140,15 @@ function ozet(d, tam) {
 }
 function render(moved) {
   const top = R?.list[0], d = top?.d, more = open(), idle = !R;
-  document.body.dataset.mode = idle ? 'idle' : 'done'; document.body.classList.toggle('has-past', past.length > 0); $('histBtn').hidden = !past.length;
+  document.body.dataset.mode = idle ? 'idle' : 'done'; gok.yana(!!d); document.body.classList.toggle('has-past', past.length > 0); $('histBtn').hidden = !past.length;
   $('title').textContent = d ? d.t : R ? 'Bulamadım' : 'Aklındaki anime hangisi?';
   $('clues').hidden = !S.clues.length; $('talk').classList.toggle('sub', !!S.clues.length); const hits = new Set(top?.hit || []); $('clues').replaceChildren(clueBubble(S.clues.join(' + '), hits));
   const ph = more ? 'Bir ipucu daha ver' : R ? 'Sıradaki animeyi anlat' : 'Ne hatırlıyorsun?'; $('clue').placeholder = ph; $('askLabel').textContent = ph;
 
   const eski = $('logo').querySelector('.kapak'); if (!d?.n || +eski?.dataset.n !== d.n) { eski?.remove(); if (d?.n) $('logo').prepend(kapak(d, 'ana')); }
+  $('ozet').replaceChildren(...(d ? [ozet(d, S.sure || !!S.pick || (!R.question && genis.matches))] : []));
   const body = $('body'); body.replaceChildren();
   if (d) {
-    body.append(ozet(d, S.sure || !!S.pick));
     if (R.question) body.append(el('section', { className: 'q' }, el('p', { textContent: R.question.text }), el('div', { className: 'seg' }, btn(R.question.evet || 'Evet', () => reply(true)), btn(R.question.hayir || 'Hayır', () => reply(false)), btn('Hatırlamıyorum', () => reply(null)))));
     const q = encodeURIComponent(d.t), acts = el('div', { className: 'acts' }), links = el('div', { className: 'more' });
     if (S.sure) acts.append(btn('Yeni anime sor', fresh, 'btn yes')); else acts.append(btn('Evet, bu', () => { S.pick = d.t; S.sure = true; find(); remember(); render(true); }, 'btn yes'), btn('Bu değil', reject));

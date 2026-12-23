@@ -128,7 +128,7 @@ const AD_DISI = new Set(['anime', 'animesi', 'dizi', 'dizisi', 'film', 'filmi', 
 function adKatmani(L) {
   const kova = new Map(), soz = new Map(), ek = (m, k, i) => { const a = m.get(k); if (!a) m.set(k, [i]); else if (a[a.length - 1] !== i) a.push(i); };
   L.forEach((x, i) => { for (const n of [x[0], ...x[1]]) { const g = ses(n); if (g.length > 1) ek(kova, g.length + g[0], g + '|' + i); for (const w of words(n)) { const z = ses(w); if (z.length > 1) ek(soz, z, i); } } });
-  const kayit = ([t, a, y, k, b, g]) => ({ t, a, y: y || null, k: TUR[k], p: 1, c: [], i: '', e: [], v: 2, o: 'Bu animenin konu metni yok, adından buldum.' + (a[0] ? ` Öteki adı: ${a[0]}.` : '') + (g ? ` Etiketleri: ${g.split(' ').join(', ')}.` : '') + (b > 1 ? ` ${b} bölüm.` : '') });
+  const kayit = ([t, a, y, k, b, g, n]) => ({ n, t, a, y: y || null, k: TUR[k], p: 1, c: [], i: '', e: [], v: 2, o: 'Bu animenin konu metni yok, adından buldum.' + (a[0] ? ` Öteki adı: ${a[0]}.` : '') + (g ? ` Etiketleri: ${g.split(' ').join(', ')}.` : '') + (b > 1 ? ` ${b} bölüm.` : '') });
   function ara(raw) {   // [kayıt, puan 0-1]
     const w = raw.filter((x) => !DUR.has(stem(x)) || raw.length < 3); if (!w.length || w.length > 14) return [];
     const m = new Map(), koy = (i, p) => { if (p > (m.get(i) || 0)) m.set(i, p); };

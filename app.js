@@ -108,7 +108,27 @@ function clueBubble(text, hits) {
   return p;
 }
 const bag = (textContent, href) => el('a', { textContent, href, target: '_blank', rel: 'noopener noreferrer' });
-const kaynak = () => el('p', { className: 'kaynak' }, 'Konular ', bag('Vikipedi', 'https://en.wikipedia.org/wiki/Category:Anime_series'), ' (CC BY-SA 4.0), adlar ', bag('anime-offline-database', 'https://github.com/manami-project/anime-offline-database'), ' (ODbL 1.0).');
+const kaynak = () => el('p', { className: 'kaynak' }, 'Konular ', bag('Vikipedi', 'https://en.wikipedia.org/wiki/Category:Anime_series'), ' (CC BY-SA 4.0), adlar ', bag('anime-offline-database', 'https://github.com/manami-project/anime-offline-database'), ' (ODbL 1.0). Kapak resimleri sonuç çıkınca ', bag('AniList', 'https://anilist.co'), '’ten gelir, hakları sahiplerinindir.');
+// ── kapak: yalnız ekrandaki animelerin numarası AniList'e sorulur; yazılan tarif gitmez, resim saklanmaz ──
+const kapaklar = new Map(); let kapakSira = 0, kapakBekle = 0;
+const kapak = (d, className) => { const a = el('span', { className: 'kapak ' + className }); a.dataset.n = d.n; a.dataset.t = d.t; return a; };
+function kapakKoy() {
+  document.querySelectorAll('.kapak:not(.dolu)').forEach((k) => {
+    const u = kapaklar.get(+k.dataset.n); if (u === undefined) return; if (!u) { k.remove(); return; }
+    const i = el('img', { alt: k.classList.contains('ana') ? `${k.dataset.t} kapağı` : '', referrerPolicy: 'no-referrer', decoding: 'async', onload: () => k.classList.add('geldi'), onerror: () => k.remove() }); i.src = u; k.classList.add('dolu'); k.replaceChildren(i);
+  });
+}
+function kapakIste() {
+  kapakKoy(); clearTimeout(kapakBekle); const sira = ++kapakSira;
+  const eksik = [...new Set([...document.querySelectorAll('.kapak:not(.dolu)')].map((k) => +k.dataset.n))]; if (!eksik.length) return;
+  kapakBekle = setTimeout(async () => {
+    try {
+      const r = await fetch('https://graphql.anilist.co', { method: 'POST', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout?.(8000), body: JSON.stringify({ query: 'query($i:[Int]){Page(perPage:8){media(id_in:$i,type:ANIME){id isAdult coverImage{large}}}}', variables: { i: eksik } }) });
+      if (!r.ok) throw 0; const m = (await r.json()).data.Page.media; for (const n of eksik) { const x = m.find((z) => z.id === n); kapaklar.set(n, x && !x.isAdult && x.coverImage.large?.startsWith('https://s4.anilist.co/') ? x.coverImage.large : null); }
+      kapakKoy();
+    } catch { if (sira === kapakSira) document.querySelectorAll('.kapak:not(.dolu)').forEach((k) => k.remove()); }   // internet yok ya da sınır doldu: kapaksız sürer
+  }, 250);
+}
 function render(moved) {
   const top = R?.list[0], d = top?.d, more = open(), idle = !R;
   document.body.dataset.mode = idle ? 'idle' : 'done'; document.body.classList.toggle('has-past', past.length > 0); $('histBtn').hidden = !past.length;
@@ -118,21 +138,21 @@ function render(moved) {
 
   const body = $('body'); body.replaceChildren();
   if (d) {
-    body.append(el('p', { className: 'sum', textContent: d.o }));
+    body.append(el('div', { className: 'ozet' }, ...(d.n ? [kapak(d, 'ana')] : []), el('p', { className: 'sum', textContent: d.o })));
     if (R.question) body.append(el('section', { className: 'q' }, el('p', { textContent: R.question.text }), el('div', { className: 'seg' }, btn(R.question.evet || 'Evet', () => reply(true)), btn(R.question.hayir || 'Hayır', () => reply(false)), btn('Hatırlamıyorum', () => reply(null)))));
     const q = encodeURIComponent(d.t), acts = el('div', { className: 'acts' }), links = el('div', { className: 'more' });
     if (S.sure) acts.append(btn('Yeni anime sor', fresh, 'btn yes')); else acts.append(btn('Evet, bu', () => { S.pick = d.t; S.sure = true; find(); remember(); render(true); }, 'btn yes'), btn('Bu değil', reject));
     if (synth) { const b = mini(I.ses, speaking ? 'Sustur' : 'Sesli söyle', () => (speaking ? hush() : say())); b.id = 'speak'; links.append(b); }
-    links.append(out(I.film, 'Fragman', `https://www.youtube.com/results?search_query=${q}+anime+trailer`), out(I.dis, 'AniList', `https://anilist.co/search/anime?search=${q}`)); if (more) links.append(mini(I.yeni, 'Baştan başla', fresh));
+    links.append(out(I.film, 'Fragman', `https://www.youtube.com/results?search_query=${q}+anime+trailer`), out(I.dis, 'AniList', d.n ? `https://anilist.co/anime/${d.n}` : `https://anilist.co/search/anime?search=${q}`)); if (more) links.append(mini(I.yeni, 'Baştan başla', fresh));
     body.append(acts, links);
     const alts = S.sure ? [] : R.list.slice(1, 4);
-    if (alts.length) body.append(el('section', {}, el('h2', { textContent: 'Şunlar da olabilir' }), el('div', { className: 'alts' }, ...alts.map((x) => { const b = btn('', () => { S.pick = x.d.t; find(); remember(); render(true); }, 'alt'); b.append(el('b', {}, x.d.t, el('i', { textContent: x.d.y ? `  ${x.d.y}` : '' })), el('span', { textContent: x.d.o })); return b; }))));
+    if (alts.length) body.append(el('section', {}, el('h2', { textContent: 'Şunlar da olabilir' }), el('div', { className: 'alts' }, ...alts.map((x) => { const b = btn('', () => { S.pick = x.d.t; find(); remember(); render(true); }, 'alt'); if (x.d.n) b.append(kapak(x.d, 'kucuk')); b.append(el('span', { className: 'yazi' }, el('b', {}, x.d.t, el('i', { textContent: x.d.y ? `  ${x.d.y}` : '' })), el('span', { textContent: x.d.o }))); return b; }))));
   } else if (R) body.append(el('p', { className: 'sum', textContent: S.rejected.length ? 'Bu ipuçlarıyla başka adayım kalmadı. Aşağıya farklı bir ayrıntı yaz.' : 'Bu kelimeler arşivdeki hiçbir animeye uymadı. Karakterin görünüşünü, bir eşyayı ya da bir sahneyi yaz.' }), el('div', { className: 'acts' }, btn('Baştan başla', fresh)));
 
   $('eg').replaceChildren(...(idle ? [...['Bir çocuk defter buluyor, adını yazdığı kişi ölüyor', 'Kızla oğlan uykuda beden değiştiriyor, kuyruklu yıldız var', 'Dağda dedesiyle yaşayan küçük kız ve keçiler'].map((t) => btn(t, () => { $('clue').value = t; submit(); }, '')), el('p', { textContent: `${(window.ARSIV.length + window.ADLAR.length).toLocaleString('tr')} anime içinde, yalnız bu cihazda arar.` }), kaynak()] : []));
   $('past').classList.remove('open'); $('histBtn').setAttribute('aria-expanded', 'false');
   $('past').replaceChildren(el('h2', { textContent: 'Önceki tahminler' }), el('ul', {}, ...past.map((p) => { const b = btn('', () => { S = JSON.parse(JSON.stringify(p.s)); S.pick = p.t; note(''); find(); render(true); }, ''); b.append(el('b', { textContent: p.t }), el('span', { textContent: p.c })); return el('li', {}, b); })));
-  face(); fit(); grow();
+  face(); fit(); grow(); kapakIste();
   if (moved) { $('talk').classList.remove('pop'); void $('talk').offsetWidth; $('talk').classList.add('pop'); if (d) gok.cut(); scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); }
 }
 function grow() { const t = $('clue'); t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
